@@ -1,50 +1,45 @@
 # ANTIBODY (অ্যান্টিবডি)
 
-A bilingual (Bangla & English) browser game teaching a naive alien—standing in for any first-time digital user—to survive Dhaka's mobile-money and phone scams.
+A bilingual (**Bangla & English**) browser game teaching first-time digital users how to recognize and survive Dhaka's mobile-money and phone scams.
 
-## Quick Start
+**Live Demo:** [https://antibody-game.vercel.app](https://antibody-game.vercel.app)
+
+![TypeScript](https://img.shields.io/badge/TypeScript-5.4-3178c6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react&logoColor=black)
+![Fastify](https://img.shields.io/badge/Fastify-API-000000?style=flat-square&logo=fastify)
+![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-003B57?style=flat-square&logo=sqlite)
+
+## Key Features
+
+- **Bilingual Scam Defense Scenarios:** Play interactive Dhaka mobile-money and phone scam encounters in Bangla or English.
+- **Full-Stack Architecture:** Modular pnpm monorepo with shared TypeScript schemas (`@antibody/shared`), Fastify API (`@antibody/api`), and React/Vite web client (`@antibody/web`).
+- **Secure Backend Foundations:** Argon2 password hashing, JWT access/refresh tokens, Zod validation, and SQLite persistence with backup script.
+- **Automated Testing:** Unit and API integration test suite powered by Vitest and Supertest.
+
+## Tech Stack
+
+- **Frontend:** React 18, Vite, Tailwind CSS, custom SVG illustrations, `Tiro Bangla` / `Hind Siliguri` / `Newsreader` / `IBM Plex Mono`
+- **Backend:** Fastify, Zod, Argon2, `better-sqlite3`
+- **Tooling:** TypeScript, pnpm workspaces, Vitest, Supertest, Docker
+
+## Local Setup
+
 ```bash
-# 1. Copy environment variables
+git clone https://github.com/Safin313-REBORN/Antibody.git
+cd Antibody
 cp .env.example .env
-
-# 2. Install dependencies
 pnpm install
-
-# 3. Build shared types & run dev servers
 pnpm --filter @antibody/shared build
 pnpm dev
 ```
 
-- API Server: `http://localhost:4000/api/v1`
 - Web Client: `http://localhost:3000`
+- API Server: `http://localhost:4000/api/v1`
 
-## Environment Variables (`.env.example`)
-- `PORT`: API server port (default `4000`)
-- `NODE_ENV`: `development` | `production` | `test`
-- `JWT_SECRET`: Signing secret for access & refresh JWTs
-- `DATABASE_URL`: Path to SQLite database file (default `./data/antibody.sqlite`)
+## Verification
 
-## Verification & Database Commands
 ```bash
-# Typecheck all packages
 pnpm -r typecheck
-
-# Run all unit & API integration tests
 NODE_ENV=test pnpm -r test
-
-# Build all packages for production
 pnpm -r build
-
-# Create a live SQLite backup
-pnpm --filter @antibody/api db:backup
 ```
-
-## Docker Deployment
-```bash
-docker compose up --build
-```
-
-## Credits & Licenses
-- **Fonts (SIL Open Font License)**: `Tiro Bangla`, `Hind Siliguri`, `Newsreader`, `IBM Plex Mono` via Google Fonts.
-- **Libraries**: React 18, Vite, Tailwind CSS, Fastify, Zod, Argon2, better-sqlite3, Vitest, Supertest.
-- **Artwork**: Original custom SVG illustrations created for Antibody.
